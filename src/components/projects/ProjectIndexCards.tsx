@@ -21,6 +21,7 @@ export interface IndexProjectData {
 
 // Cada proyecto conserva su propio "tinte" de acento.
 export const PROJECT_ACCENTS: Record<string, string> = {
+  credibit: "#8b89ff",
   "logi-ops": "#00feff",
   "balanc-funcional": "#2dd4bf",
   "turismo-sostenible": "#34d399",

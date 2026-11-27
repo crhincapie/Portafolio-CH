@@ -13,6 +13,73 @@ const cs = (
   ...partial,
 });
 
+const featuredCredibit: CaseStudyContent = cs({
+  context: {
+    es: "Para muchas personas en Colombia, el celular es la puerta de entrada al crédito formal. Credibit financia el cel en cuotas mensuales y, a quien paga a tiempo, le abre un cupo rotativo (Cupo Bit) y una tarjeta Credibit Visa.",
+    en: "For many people in Colombia, a phone is the gateway to formal credit. Credibit finances the phone in monthly installments and, for those who pay on time, unlocks a revolving credit line (Cupo Bit) and a Credibit Visa card.",
+  },
+  problem: {
+    es: "El crédito de celulares suele ser opaco: cargos que no se entienden, pagos solo en puntos físicos, lenguaje financiero difícil y nada que premie al buen pagador. Además, la posibilidad de que el equipo se pause por mora genera ansiedad.",
+    en: "Phone credit is often opaque: charges nobody understands, payments only at physical locations, hard financial jargon, and nothing that rewards good payers. On top of that, the chance of the phone being paused for late payment creates anxiety.",
+  },
+  goals: {
+    es: "Que el crédito se entienda en segundos: deuda, cuota y fecha siempre a la vista; pagar en menos de un minuto; y convertir cada cuota a tiempo en progreso visible hacia el Cupo Bit y la tarjeta.",
+    en: "Make credit understandable in seconds: debt, installment, and due date always visible; pay in under a minute; and turn every on-time payment into visible progress toward the Cupo Bit and the card.",
+  },
+  research: {
+    es: "Partí de las dudas que más se repiten en crédito de consumo —qué trae la cuota, dónde pago, qué pasa si me atraso, cómo sube mi cupo— y de los medios de pago reales del usuario: PSE, Nequi, Bre-B y corresponsales como Efecty, Punto Red y Bancolombia.",
+    en: "I started from the questions that keep coming up in consumer credit—what's in my installment, where do I pay, what if I'm late, how does my limit grow—and from users' real payment methods: PSE, Nequi, Bre-B, and cash agents such as Efecty, Punto Red, and Bancolombia.",
+  },
+  uxProcess: {
+    es: "El recorrido se organiza en cuatro momentos: entrar (registro en dos pasos, menos de 2 minutos, y acceso con huella o rostro), pagar el cel, activar el Cupo Bit con un contrato claro, y usarlo enviando plata al banco o comprando con la Credibit Visa.",
+    en: "The journey is organized into four moments: get in (two-step sign-up in under 2 minutes, biometric access), pay off the phone, activate the Cupo Bit with a clear contract, and use it by sending money to a bank or buying with the Credibit Visa.",
+  },
+  wireframes: {
+    es: "Pantallas de una sola tarea con la acción principal al alcance del pulgar, teclado numérico y valores rápidos para pagar, bottom sheets para el detalle (movimientos, cuentas nuevas, revisión de dirección) y un flujo de dirección que contempla la zona rural: vereda, finca y cómo llegar.",
+    en: "Single-task screens with the main action within thumb reach, a numeric keypad and quick amounts for payments, bottom sheets for details (transactions, new accounts, address review), and an address flow that supports rural areas: village, farm, and directions.",
+  },
+  uiExploration: {
+    es: "Una interfaz luminosa en índigo y menta, con Manrope, vidrio sutil y microinteracciones que dan confianza: sostener el botón hasta llenar el círculo para firmar, la tarjeta que gira para ver el reverso y estados de proceso que explican qué está pasando con tu plata. Funciona en modo claro y oscuro.",
+    en: "A bright indigo-and-mint interface with Manrope, subtle glass, and trust-building micro-interactions: hold the button until the circle fills to sign, a card that flips to show the back, and process states that explain what's happening with your money. Works in light and dark mode.",
+  },
+  designSystem: {
+    es: "Tokens para claro y oscuro y componentes pensados para el dinero: montos y cuotas, barras de progreso de la deuda, calendario de pagos, chips de valores rápidos, teclado numérico, tarjeta física y virtual, bottom sheets y estados de proceso (verificando, abonando, listo).",
+    en: "Light and dark tokens and components built for money: amounts and installments, debt progress bars, a payment calendar, quick-amount chips, numeric keypad, physical and virtual cards, bottom sheets, and process states (verifying, crediting, done).",
+  },
+  decisions: {
+    es: "Lenguaje humano antes que jerga: «Te falta pagar», «Solo pagas lo que usas», «Nada escondido». Interés, fianza y seguro se muestran dentro de la cuota y siempre a la vista, y la app avisa antes de que algo se pause.",
+    en: "Human language over jargon: “What you still owe,” “You only pay for what you use,” “Nothing hidden.” Interest, guarantee fee, and insurance appear inside the installment and are always visible, and the app warns before anything gets paused.",
+  },
+  results: {
+    es: "Un prototipo funcional que cubre de punta a punta el ciclo del crédito: registro, pago de cuotas, activación del Cupo Bit, envío de plata al banco y la emisión y gestión de la Credibit Visa física y virtual.",
+    en: "A working prototype that covers the full credit cycle end to end: sign-up, installment payments, Cupo Bit activation, bank transfers, and issuing and managing the physical and virtual Credibit Visa.",
+  },
+  learnings: {
+    es: "En crédito, la confianza se diseña con claridad: si la persona entiende lo que debe, paga a tiempo.",
+    en: "In credit, trust is designed through clarity: when people understand what they owe, they pay on time.",
+  },
+  metrics: [
+    {
+      es: "Registro en dos pasos, pensado para completarse en menos de 2 minutos.",
+      en: "Two-step sign-up, designed to be completed in under 2 minutes.",
+    },
+    {
+      es: "Pago de la cuota desde la app con PSE o Nequi en menos de un minuto, o en un punto físico con convenio y cédula.",
+      en: "Installment payment in the app with PSE or Nequi in under a minute, or at a physical point with an agreement code and ID number.",
+    },
+    {
+      es: "Costos del crédito visibles antes de firmar: interés, fianza y seguro incluidos en la cuota.",
+      en: "Credit costs visible before signing: interest, guarantee fee, and insurance included in the installment.",
+    },
+  ],
+  tools: ["Figma", "Vercel"],
+  techStack: ["React", "Vite", "Tailwind CSS", "PWA", "Design system"],
+  figmaUrl: null,
+  prototypeUrl: "https://credibit.vercel.app/",
+  interfaces: 22,
+  components: 34,
+});
+
 const featuredLogiOps: CaseStudyContent = cs({
   context: {
     es: "La operación logística exige visibilidad de extremo a extremo: equipos de despacho, rutas y mesa de control necesitan saber dónde está cada entrega y qué hacer cuando algo cambia.",
@@ -297,6 +364,38 @@ const brief = (
   });
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "credibit",
+    featured: true,
+    year: "2026",
+    company: { es: "Fintech · Crédito", en: "Fintech · Credit" },
+    role: { es: "Product Designer", en: "Product Designer" },
+    title: { es: "Credibit", en: "Credibit" },
+    summary: {
+      es: "App móvil de crédito para estrenar celular en cuotas mensuales y, pagando a tiempo, desbloquear un cupo rotativo y una tarjeta Visa. Todo desde el celular y sin papeles.",
+      en: "Mobile credit app to get a new phone in monthly installments and, by paying on time, unlock a revolving credit line and a Visa card. All from your phone, paperless.",
+    },
+    tags: ["Fintech", "Mobile app", "UX writing", "PWA"],
+    figmaUrl: null,
+    prototypeUrl: "https://credibit.vercel.app/",
+    prototypeAspect: 375 / 812,
+    heroImage: "/images/projects/credibit/principal.webp",
+    galleryVariant: "mobile",
+    gallery: [
+      "/images/projects/credibit/bienvenida.webp",
+      "/images/projects/credibit/inicio.webp",
+      "/images/projects/credibit/inicio-atajos.webp",
+      "/images/projects/credibit/pagar.webp",
+      "/images/projects/credibit/calendario.webp",
+      "/images/projects/credibit/cupo-bit.webp",
+      "/images/projects/credibit/contrato.webp",
+      "/images/projects/credibit/tarjeta.webp",
+      "/images/projects/credibit/ayuda.webp",
+      "/images/projects/credibit/perfil.webp",
+      "/images/projects/credibit/inicio-modo-oscuro.webp",
+    ],
+    caseStudy: featuredCredibit,
+  },
   {
     slug: "logi-ops",
     featured: true,

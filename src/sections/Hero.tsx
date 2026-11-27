@@ -14,6 +14,7 @@ import {
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { CVModal } from "@/components/case-study/CVModal";
+import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 /* ─────────────────────────────────────────────────────────────
@@ -853,27 +854,14 @@ export function Hero() {
             </AnimatePresence>
           </div>
 
+          {/* Botones originales: borde redondeado con el borde animado */}
           <div className="flex flex-wrap gap-3">
-            <a
-              href="#proyectos"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#00feff] px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-[0_0_40px_rgba(0,254,255,0.25)] transition hover:bg-[#7afcff] hover:shadow-[0_0_60px_rgba(0,254,255,0.4)]"
-            >
-              {t("ctaProjects")}
-              <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              onClick={() => setIsCVModalOpen(true)}
-              className="glass-surface inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-ink transition hover:text-accent-text light:hover:text-[#0e7490]"
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                <path d="M14 3v5h5M9 13h6M9 17h4" />
-              </svg>
+            <Button animated onClick={() => setIsCVModalOpen(true)}>
               {t("ctaCv")}
-            </button>
+            </Button>
+            <Button href="#proyectos" variant="outline" animated>
+              {t("ctaProjects")}
+            </Button>
           </div>
 
           {/* Roles: tarjetas accionables que cambian la ilustración (escritorio) */}

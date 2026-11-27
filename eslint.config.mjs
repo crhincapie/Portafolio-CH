@@ -8,6 +8,10 @@ const __dirname = dirname(__filename);
 const compat = new FlatCompat({ baseDirectory: __dirname });
 
 export default [
+  {
+    // Archivos generados o estáticos que no forman parte del código de la app.
+    ignores: [".next/**", "out/**", "build/**", "next-env.d.ts", "public/**", "propuesta-2026/**"],
+  },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {

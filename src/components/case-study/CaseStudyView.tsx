@@ -25,6 +25,14 @@ type Theme = {
 };
 
 const THEMES: Record<string, Theme> = {
+  credibit: {
+    accent: "#8b89ff",
+    accentLight: "#4338ca",
+    soft: "bg-indigo-400/20",
+    glow: "rgba(139,137,255,0.18)",
+    grad: "from-indigo-400 via-violet-400 to-emerald-300",
+    ring: "border-indigo-400/30",
+  },
   "logi-ops": {
     accent: "#4fd8ff",
     accentLight: "#0284c7",

@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { PROJECTS } from "@/content/projects";
 import { pickLocale } from "@/content/i18n";
+import { PrototypeModal } from "@/components/case-study/PrototypeModal";
 import { ProjectRows, accentOf, type IndexProjectData } from "@/components/projects/ProjectIndexCards";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +20,7 @@ import { cn } from "@/lib/utils";
    previa que sigue al cursor.
    ───────────────────────────────────────────────────────────── */
 
-type Card = IndexProjectData & { metric?: string };
+type Card = IndexProjectData & { metric?: string; prototypeAspect?: number; prototypeZoom?: number };
 
 function useIsDesktop() {
   const [desk, setDesk] = useState(false);
@@ -48,6 +49,7 @@ function DeckCard({
 }) {
   const reduced = !!useReducedMotion();
   const desktop = useIsDesktop();
+  const [protoOpen, setProtoOpen] = useState(false);
   const animate = desktop && !reduced;
   const color = accentOf(p.slug);
   const start = i / total;
@@ -101,15 +103,23 @@ function DeckCard({
               <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
             {p.prototypeUrl && (
-              <a
-                href={p.prototypeUrl}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => setProtoOpen(true)}
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold transition hover:border-white/40 light:border-zinc-900/15 light:hover:border-zinc-900/40"
               >
                 {labels.prototype}
                 <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
-              </a>
+              </button>
+            )}
+            {p.prototypeUrl && (
+              <PrototypeModal
+                isOpen={protoOpen}
+                onClose={() => setProtoOpen(false)}
+                prototypeUrl={p.prototypeUrl}
+                aspectRatio={p.prototypeAspect}
+                zoom={p.prototypeZoom}
+              />
             )}
           </div>
         </div>
@@ -172,6 +182,8 @@ export function ProjectsSection() {
     featured: p.featured,
     image: p.heroImage ?? p.gallery?.[0],
     prototypeUrl: p.prototypeUrl,
+    prototypeAspect: p.prototypeAspect,
+    prototypeZoom: p.prototypeZoom,
     metric: p.caseStudy.metrics?.[0] ? pickLocale(locale, p.caseStudy.metrics[0]) : undefined,
   });
 
